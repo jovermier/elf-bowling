@@ -1,0 +1,400 @@
+[
+  {
+    "id": "picket-on-strike",
+    "trigger": "chant",
+    "reaction": "chant",
+    "actors": ["pip", "wicks", "kip", "gus", "midge", "brick", "tilt", "fig", "tinsel", "patch"],
+    "line": "We’re on strike!",
+    "weight": 1,
+    "cooldown": 8
+  },
+  {
+    "id": "taunt-picket-ho",
+    "trigger": "signature",
+    "reaction": "sign",
+    "actors": ["wicks"],
+    "durationSeconds": 4,
+    "line": "Hell no, we won't ho!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["wicks", "brick", "tinsel"]
+  },
+  {
+    "id": "taunt-santa-blows",
+    "trigger": "protest",
+    "reaction": "sign",
+    "actors": ["brick"],
+    "line": "Santa blows!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["brick", "wicks", "tinsel"]
+  },
+  {
+    "id": "taunt-shove-it",
+    "trigger": "protest",
+    "reaction": "sign",
+    "actors": ["patch"],
+    "line": "Take this job and shove it!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["patch", "wicks", "brick", "tinsel"]
+  },
+  {
+    "id": "taunt-more-beer",
+    "trigger": "protest",
+    "reaction": "sign",
+    "actors": ["tilt"],
+    "line": "No toys! More beer!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["tilt", "wicks", "brick", "tinsel"]
+  },
+  {
+    "id": "taunt-make-toys",
+    "trigger": "protest",
+    "reaction": "sign",
+    "actors": ["gus"],
+    "line": "Make toys yourself, fat man!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["gus", "wicks", "brick", "tinsel"]
+  },
+  {
+    "id": "taunt-cookies-beer",
+    "trigger": "protest",
+    "reaction": "sign",
+    "actors": ["kip"],
+    "line": "We want cookies! We want beer!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["kip", "wicks", "brick", "tinsel"]
+  },
+  {
+    "id": "taunt-elf-baby",
+    "trigger": "finale",
+    "reaction": "dance",
+    "actors": ["tinsel"],
+    "line": "Elf, elf, baby!",
+    "weight": 1,
+    "cooldown": 4,
+    "chorus": ["tinsel", "wicks", "brick"]
+  },
+  {
+    "id": "taunt-whos-daddy",
+    "trigger": "heckle",
+    "reaction": "moon",
+    "actors": ["brick"],
+    "durationSeconds": 3.2,
+    "line": "Who's your daddy?!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-bite-bells",
+    "trigger": "heckle",
+    "reaction": "moon",
+    "actors": ["wicks"],
+    "durationSeconds": 3.2,
+    "line": "Hey, Santa! Bite my bells!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-want-some-crack",
+    "trigger": "heckle",
+    "reaction": "moon",
+    "actors": ["tinsel"],
+    "durationSeconds": 3.2,
+    "line": "Hey, want some crack?",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-nice-balls",
+    "trigger": "heckle",
+    "reaction": "wave",
+    "actors": ["tinsel", "tilt"],
+    "line": "Nice balls, Santa!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-little-balls",
+    "trigger": "heckle",
+    "reaction": "wave",
+    "actors": ["brick", "gus"],
+    "line": "Big belly, little balls!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-lay-off",
+    "trigger": "heckle",
+    "reaction": "sway",
+    "actors": ["gus", "kip"],
+    "line": "Lay off the cookies!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-mistletoe",
+    "trigger": "heckle",
+    "reaction": "wave",
+    "actors": ["midge", "tinsel"],
+    "line": "Kiss my mistletoe!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-real-santa",
+    "trigger": "heckle",
+    "reaction": "duck",
+    "actors": ["fig", "midge"],
+    "line": "You're not even my real Santa!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-eat-snow",
+    "trigger": "heckle",
+    "reaction": "wave",
+    "actors": ["wicks", "patch"],
+    "line": "Eat snow, Kringle!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-santa-sucks",
+    "trigger": "heckle",
+    "reaction": "wave",
+    "actors": ["wicks"],
+    "line": "Santa sucks!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-wasnt-me",
+    "trigger": "heckle",
+    "reaction": "toot",
+    "actors": ["pip"],
+    "line": "Wasn't me!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-bad-dog",
+    "trigger": "heckle",
+    "reaction": "toot",
+    "actors": ["tilt"],
+    "line": "Bad dog!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-gutter-call",
+    "trigger": "gutter",
+    "reaction": "wave",
+    "actors": ["pip", "wicks", "kip", "gus", "midge", "brick", "tilt", "fig", "tinsel", "patch"],
+    "line": "Gutter ball!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-mrs-claus",
+    "trigger": "gutter",
+    "reaction": "sway",
+    "actors": ["tinsel", "gus"],
+    "line": "Does Mrs. Claus know you suck this bad?",
+    "weight": 2,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-munchkin",
+    "trigger": "gutter",
+    "reaction": "wave",
+    "actors": ["fig", "brick"],
+    "line": "You bowl like a munchkin!",
+    "weight": 2,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-grandma",
+    "trigger": "poor",
+    "reaction": "wave",
+    "actors": ["patch", "gus"],
+    "line": "My grandma bowls better than you!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-horrible",
+    "trigger": "poor",
+    "reaction": "sway",
+    "actors": ["tinsel", "midge", "kip"],
+    "line": "Ho, ho, horrible!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-reindeer-arm",
+    "trigger": "poor",
+    "reaction": "wave",
+    "actors": ["pip", "wicks", "tilt", "brick", "fig"],
+    "line": "You throw like a reindeer!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-all-the-balls",
+    "trigger": "missedSpare",
+    "reaction": "wave",
+    "actors": ["pip", "gus", "kip"],
+    "line": "Is that all the balls you got, Santa?",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-polish",
+    "trigger": "missedSpare",
+    "reaction": "wave",
+    "actors": ["brick", "wicks", "tilt"],
+    "line": "Go polish your balls!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-no-spirit",
+    "trigger": "missedSpare",
+    "reaction": "sway",
+    "actors": ["midge", "tinsel", "fig", "patch"],
+    "line": "Your balls have no Christmas spirit!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-fat-boy",
+    "trigger": "survivor",
+    "reaction": "duck",
+    "actors": ["wicks", "brick", "tinsel"],
+    "line": "Missed me, fat boy!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-stocking",
+    "trigger": "dodge",
+    "reaction": "dodge",
+    "actors": ["fig", "midge", "tilt"],
+    "line": "Put that in your stocking!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-chimney",
+    "trigger": "frameSurvivor",
+    "reaction": "wave",
+    "actors": ["tinsel", "gus"],
+    "line": "Stick that up your chimney!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-freedom",
+    "trigger": "heavy",
+    "reaction": "wave",
+    "actors": ["brick", "gus", "tilt"],
+    "line": "FREEDOOOM!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-factory",
+    "trigger": "heavy",
+    "reaction": "duck",
+    "actors": ["kip", "patch", "fig"],
+    "line": "I'd rather be at the factory!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-medic",
+    "trigger": "heavy",
+    "reaction": "wave",
+    "actors": ["wicks", "midge", "tinsel"],
+    "line": "MEDIC!!!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-osha",
+    "trigger": "heavy",
+    "reaction": "wave",
+    "actors": ["pip"],
+    "line": "Somebody call OSHA!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "taunt-spare-id",
+    "trigger": "lone",
+    "reaction": "wave",
+    "actors": ["pip", "wicks", "kip", "gus", "midge", "brick", "tilt", "fig", "tinsel", "patch"],
+    "line": "I identify as a spare!",
+    "weight": 1,
+    "cooldown": 4
+  },
+  {
+    "id": "impact-jingle",
+    "trigger": "impact",
+    "actors": ["pip"],
+    "reaction": "wave",
+    "line": "Right in the jingle bells!",
+    "weight": 1,
+    "cooldown": 3
+  },
+  {
+    "id": "impact-nutcracker",
+    "trigger": "impact",
+    "actors": ["pip"],
+    "reaction": "wave",
+    "line": "Son of a nutcracker!",
+    "weight": 1,
+    "cooldown": 3
+  },
+  {
+    "id": "impact-stocking-stuffers",
+    "trigger": "impact",
+    "actors": ["pip"],
+    "reaction": "wave",
+    "line": "I can't feel my stocking stuffers!",
+    "weight": 1,
+    "cooldown": 3
+  },
+  {
+    "id": "impact-chestnuts",
+    "trigger": "impact",
+    "actors": ["brick"],
+    "reaction": "wave",
+    "line": "My chestnuts!",
+    "weight": 1,
+    "cooldown": 3
+  },
+  {
+    "id": "impact-candy-cane",
+    "trigger": "impact",
+    "actors": ["brick"],
+    "reaction": "wave",
+    "line": "Oh, my candy cane!",
+    "weight": 1,
+    "cooldown": 3
+  },
+  {
+    "id": "impact-fallen",
+    "trigger": "impact",
+    "actors": ["brick"],
+    "reaction": "wave",
+    "line": "I've fallen and I don't give a crap!",
+    "weight": 1,
+    "cooldown": 3
+  }
+]

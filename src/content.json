@@ -1,0 +1,1898 @@
+{
+  "pinsetterGag": { "chancePerFreshRack": 0.07, "incompatibleReactions": ["moon"] },
+  "characters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "role": "Union rep",
+      "coat": "#328968",
+      "hat": "#edb63f",
+      "idle": "bob",
+      "spriteRow": 0
+    },
+    {
+      "id": "wicks",
+      "name": "Wicks",
+      "role": "Rebel",
+      "coat": "#c84942",
+      "hat": "#ffd17c",
+      "idle": "bob",
+      "spriteRow": 1
+    },
+    {
+      "id": "kip",
+      "name": "Kip",
+      "role": "Sleepy elf",
+      "coat": "#657bad",
+      "hat": "#acbbdf",
+      "idle": "doze",
+      "spriteRow": 2
+    },
+    {
+      "id": "gus",
+      "name": "Gus",
+      "role": "Old hand",
+      "coat": "#ba7d3a",
+      "hat": "#f6da8b",
+      "idle": "sway",
+      "spriteRow": 3
+    },
+    {
+      "id": "midge",
+      "name": "Midge",
+      "role": "Nervous elf",
+      "coat": "#4c9a8e",
+      "hat": "#8dd0a5",
+      "idle": "bob",
+      "spriteRow": 4
+    },
+    {
+      "id": "brick",
+      "name": "Brick",
+      "role": "Tough guy",
+      "coat": "#b45240",
+      "hat": "#de7b5b",
+      "idle": "bob",
+      "spriteRow": 5
+    },
+    {
+      "id": "tilt",
+      "name": "Tilt",
+      "role": "Tavern regular",
+      "coat": "#856491",
+      "hat": "#b494bd",
+      "idle": "sway",
+      "spriteRow": 6
+    },
+    {
+      "id": "fig",
+      "name": "Fig",
+      "role": "Coward",
+      "coat": "#43865c",
+      "hat": "#f89359",
+      "idle": "peek",
+      "spriteRow": 7
+    },
+    {
+      "id": "tinsel",
+      "name": "Tinsel",
+      "role": "Prankster",
+      "coat": "#c35870",
+      "hat": "#92c5b2",
+      "idle": "sway",
+      "spriteRow": 8
+    },
+    {
+      "id": "patch",
+      "name": "Patch",
+      "role": "Unlucky elf",
+      "coat": "#81914d",
+      "hat": "#dcab51",
+      "idle": "bob",
+      "spriteRow": 9
+    }
+  ],
+  "events": [
+    {
+      "id": "contract",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I checked. Bowling pin is still not in my job description."
+    },
+    {
+      "id": "forms",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "durationSeconds": 2.8,
+      "line": "Filed under falling objects."
+    },
+    {
+      "id": "sweeping",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Motion to adjourn. Unanimous."
+    },
+    {
+      "id": "fine-print",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "There's a clause about this. Tiny print. Tiny union."
+    },
+    {
+      "id": "incident",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "Time of incident? Pencil in \"shortly.\""
+    },
+    {
+      "id": "quorum",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "All those in favor of ducking?"
+    },
+    {
+      "id": "meal-break",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "If I land in the break room, I'm taking lunch."
+    },
+    {
+      "id": "ink-pad",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "Red ink for injuries. Green for festive injuries."
+    },
+    {
+      "id": "next-of-kin",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Next of kin? Put the pencil sharpener. It gets everything."
+    },
+    {
+      "id": "vacation",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I requested ten days off. They gave me ten frames."
+    },
+    {
+      "id": "witness",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "The ball has declined to give a statement."
+    },
+    {
+      "id": "santa-initial",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "Santa, initial here to acknowledge you can read."
+    },
+    {
+      "id": "santa-copy",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "White copy for you, Santa. Pink copy for my lawyer."
+    },
+    {
+      "id": "practice-form",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "Practice swing, Santa? That's a separate form."
+    },
+    {
+      "id": "grievance",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Aim lower, Santa. My grievances are stacked up to here."
+    },
+    {
+      "id": "sign-here",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "Your autograph, Santa. Under \"party responsible.\""
+    },
+    {
+      "id": "santa-list",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I checked your list twice, boss. No overtime."
+    },
+    {
+      "id": "negotiation",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, we said bring an offer to the table. That's a ball."
+    },
+    {
+      "id": "adjuster",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Smile, Santa. The insurance adjuster loves action shots."
+    },
+    {
+      "id": "appeal",
+      "trigger": "turn",
+      "actors": ["pip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "stamp",
+      "line": "You're entitled to one appeal. Try \"please.\""
+    },
+    {
+      "id": "picket",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "What do we want? Stools! When do we want 'em? My feet hurt!"
+    },
+    {
+      "id": "sidewalk",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "They iced our picket line. We're a parade now."
+    },
+    {
+      "id": "placard",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My sign's double-sided. Saves turning around."
+    },
+    {
+      "id": "button",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "I made protest buttons. Nobody here wears lapels."
+    },
+    {
+      "id": "chant",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "One, two, three, four! That's as far as my sign goes."
+    },
+    {
+      "id": "replacement",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "They hired snowmen as replacements. Look, puddles."
+    },
+    {
+      "id": "scab",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Even the gingerbread men walked out. Took the house."
+    },
+    {
+      "id": "torch",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "They put birthday candles in our torch budget."
+    },
+    {
+      "id": "goose",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "The goose signed our petition. Well, it bit the paper."
+    },
+    {
+      "id": "bench",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I'll take a stand once somebody brings a bench."
+    },
+    {
+      "id": "wide",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Same time tomorrow, champ?"
+    },
+    {
+      "id": "santa-boo",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, that boo was me. The echo works for free."
+    },
+    {
+      "id": "sled",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Nice company sleigh. We shared one bus pass."
+    },
+    {
+      "id": "naughty",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Naughty list? Spell my name right this year, Santa."
+    },
+    {
+      "id": "rally",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Roll it, boss. We could use a new rallying point."
+    },
+    {
+      "id": "chimneys",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Boss, ten chimneys and you'd miss the whole roof."
+    },
+    {
+      "id": "bumpers",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Should we vote on bumpers for management?"
+    },
+    {
+      "id": "picket-cross",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Cross this line, Santa. We've got strongly worded carols."
+    },
+    {
+      "id": "bonus",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Is that our bonus, Santa? It looks heavy for a nickel."
+    },
+    {
+      "id": "red-coat",
+      "trigger": "turn",
+      "actors": ["wicks"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa wears red. Finally, some union colors!"
+    },
+    {
+      "id": "clock",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Wake me up when the shift is over."
+    },
+    {
+      "id": "pillow",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "It's a safety pillow. Very strict about wearing it."
+    },
+    {
+      "id": "sheep",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Counted nine sheep. Tenth one's covering my shift."
+    },
+    {
+      "id": "snore",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "If I start snoring, that's the lane motor."
+    },
+    {
+      "id": "blanket",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I brought a spare blanket. For the spare."
+    },
+    {
+      "id": "eyelids",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Just checking my eyelids for light leaks."
+    },
+    {
+      "id": "snooze",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Which one of these arrows is snooze?"
+    },
+    {
+      "id": "night-shift",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Traded for the night shift. Same night. It's the North Pole."
+    },
+    {
+      "id": "alarm",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My alarm clock filed for abandonment."
+    },
+    {
+      "id": "bad-dream",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "In my dream I was a pillow. Big promotion."
+    },
+    {
+      "id": "tuck-in",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, tuck the lane in on your way out."
+    },
+    {
+      "id": "bedtime",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Tell me the one where you bowl a strike. I like fiction."
+    },
+    {
+      "id": "slippers",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Nice slippers, Santa. Oh. Bowling shoes."
+    },
+    {
+      "id": "wake-call",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Wake me when you hit me. No rush, then."
+    },
+    {
+      "id": "sandman",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Sandman's got better aim, boss. Both eyes, every night."
+    },
+    {
+      "id": "silent-night",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Silent Night was a request, Santa."
+    },
+    {
+      "id": "milk",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Leave me the warm milk, boss. You need the coffee."
+    },
+    {
+      "id": "lullaby",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "That windup, Santa. Better than a lullaby."
+    },
+    {
+      "id": "chimney-nap",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "If you need me, I'll be asleep in your blind spot."
+    },
+    {
+      "id": "bedtime-story",
+      "trigger": "turn",
+      "actors": ["kip"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "One more throw, Santa? You said that three bedtimes ago."
+    },
+    {
+      "id": "mat",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "In my day they bowled uphill."
+    },
+    {
+      "id": "knothole",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Built this lane myself. Recognize that knot? My thumb."
+    },
+    {
+      "id": "wooden-ball",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "First ball was square. We had time to get out of the way."
+    },
+    {
+      "id": "shavings",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Good ice squeaks. Bad ice files a complaint."
+    },
+    {
+      "id": "measuring",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Measure twice. Duck once. Learned the second bit late."
+    },
+    {
+      "id": "handwax",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "We waxed the lane with candles. Had to blow it out first."
+    },
+    {
+      "id": "grandfather",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My granddad set these pins. By name, mostly."
+    },
+    {
+      "id": "creak",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "That creak was the lane. This one's me."
+    },
+    {
+      "id": "apprentice",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I started here as a splinter. Worked my way up."
+    },
+    {
+      "id": "toolbox",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My toolbox is older than Christmas Eve overtime."
+    },
+    {
+      "id": "tricycle",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Built your first trike, Santa. Same pull to the left."
+    },
+    {
+      "id": "beard",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Lift the beard, Santa. There's a whole lane under there."
+    },
+    {
+      "id": "oil-can",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, if that elbow squeaks again, I've got oil."
+    },
+    {
+      "id": "warranty",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Your aim's out of warranty, boss. Since Tuesday."
+    },
+    {
+      "id": "level",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Checked the lane with a level. Your turn, Santa."
+    },
+    {
+      "id": "boot-mark",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "See that boot print, boss? Aim there. That's why I moved."
+    },
+    {
+      "id": "mail-order",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "You order that swing from our seconds catalog?"
+    },
+    {
+      "id": "crooked",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I can plane a board straight, Santa. You're on your own."
+    },
+    {
+      "id": "lesson",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I taught you everything I know. Who taught you that?"
+    },
+    {
+      "id": "ruler",
+      "trigger": "turn",
+      "actors": ["gus"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, hold still. I want to measure how far off you are."
+    },
+    {
+      "id": "hazard-pay",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Can I call in small?"
+    },
+    {
+      "id": "drill",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "This is a drill, right? Drills usually have a whistle."
+    },
+    {
+      "id": "breathing",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Breathe in for four, out for... is that ball regulation?"
+    },
+    {
+      "id": "buddy",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "My safety buddy is also looking for a safety buddy."
+    },
+    {
+      "id": "helmet",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I packed a spare helmet. For my helmet."
+    },
+    {
+      "id": "clipboard-check",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I laminated the panic checklist. My hands get damp."
+    },
+    {
+      "id": "whistle",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Safety whistle's in my mouth. How do I yell for it?"
+    },
+    {
+      "id": "bubble",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Who unwrapped my bubble wrap? That was structural."
+    },
+    {
+      "id": "safe-word",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "The safe word is gingerbread. It takes ages to say!"
+    },
+    {
+      "id": "insurance",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "My insurance asked if I had a desk job. I said mostly wood."
+    },
+    {
+      "id": "slow-roll",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, could you roll it in installments?"
+    },
+    {
+      "id": "glasses",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, how many fingers? Oh dear. Try your glasses."
+    },
+    {
+      "id": "eye-contact",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, please make eye contact with the ball. Just once."
+    },
+    {
+      "id": "test-throw",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Could your practice shot be imaginary, boss?"
+    },
+    {
+      "id": "notice",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, a little warning? By post would be lovely."
+    },
+    {
+      "id": "license",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Does your sleigh license actually cover heavy spheres?"
+    },
+    {
+      "id": "steady",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Your hand's shaking, Santa. Oh. That's my whole body."
+    },
+    {
+      "id": "waiver",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, why did you sign your waiver in crayon?"
+    },
+    {
+      "id": "emergency",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "In an emergency, aim at the emergency exit, Santa."
+    },
+    {
+      "id": "cookies",
+      "trigger": "turn",
+      "actors": ["midge"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Maybe put the cookie down before you bowl, boss?"
+    },
+    {
+      "id": "chin",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Glass jaw? Pewter. Employee discount."
+    },
+    {
+      "id": "leg-day",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Every day's leg day when they bolt down your shoes."
+    },
+    {
+      "id": "warm-up",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I bench-press nutcrackers. Mouths closed. Usually."
+    },
+    {
+      "id": "dent",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "That dent? Ball's got one to match."
+    },
+    {
+      "id": "helmet-diet",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Helmet's too tight. My muscles went upstairs."
+    },
+    {
+      "id": "push-ups",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "These aren't push-ups. I'm pushing the lane down."
+    },
+    {
+      "id": "knuckles",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Hear that crack? Knuckles. All right, candy cane."
+    },
+    {
+      "id": "heavyweight",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Heavyweight champion. Eight ounces in boots."
+    },
+    {
+      "id": "sparring",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My sparring partner's a fruitcake. Still undefeated."
+    },
+    {
+      "id": "bruise",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Bruises? Those are festive polka dots."
+    },
+    {
+      "id": "bell",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Ring the bell, Santa. The little one on your shoe."
+    },
+    {
+      "id": "mittens",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Take the oven mitts off, champ. Those are your hands?"
+    },
+    {
+      "id": "speed",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Put some mustard on it, Santa. I'm on lunch."
+    },
+    {
+      "id": "autograph",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Hit me, Santa, and I'll sign the dent."
+    },
+    {
+      "id": "sled-dog",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "My sled dog throws harder. No thumbs, either."
+    },
+    {
+      "id": "cookie-weight",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Want the lighter ball, Santa? Comes in snickerdoodle."
+    },
+    {
+      "id": "again",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Square up, big red. The lane did."
+    },
+    {
+      "id": "spotter",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Need a spotter for that ball, boss?"
+    },
+    {
+      "id": "trophy",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, the participation trophy is already engraved."
+    },
+    {
+      "id": "shadow",
+      "trigger": "turn",
+      "actors": ["brick"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Try my shadow, champ. I'll ask it to stand still."
+    },
+    {
+      "id": "coaster",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I put a coaster under the lane. Lovely and level now."
+    },
+    {
+      "id": "tab",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Put it on my tab. Under sporting injuries."
+    },
+    {
+      "id": "last-call",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Someone said last call. I brought my coat."
+    },
+    {
+      "id": "foam",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Perfect head of foam on this cocoa. That's my moustache."
+    },
+    {
+      "id": "stool",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Reserved my usual stool. Somebody painted a number on it."
+    },
+    {
+      "id": "peanuts",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Floor's a bit slick. Needs more peanut shells."
+    },
+    {
+      "id": "darts",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I preferred darts. We got to stand behind the fellow."
+    },
+    {
+      "id": "mug",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Lost my lucky mug. I've narrowed it down to every pub."
+    },
+    {
+      "id": "house-rule",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "House rule. If the floor moves, hold on to the ceiling."
+    },
+    {
+      "id": "toast",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "A toast to balance! I'll drink sitting down."
+    },
+    {
+      "id": "straight-line",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, walk a straight line. See? Tricky little lane."
+    },
+    {
+      "id": "round",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "You're buying this round, Santa. That's what round means."
+    },
+    {
+      "id": "house-special",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa's special. One part windup, two parts wishful thinking."
+    },
+    {
+      "id": "barrel",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Roll a barrel next time, boss. At least we'd cheer."
+    },
+    {
+      "id": "stirrer",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, that wrist action belongs in a cup of cocoa."
+    },
+    {
+      "id": "on-ice",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Your usual, Santa? One gutter, on ice?"
+    },
+    {
+      "id": "call-shot",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Call your shot, boss. Last call counts."
+    },
+    {
+      "id": "bartender",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "My bartender slides a mug straighter, Santa. Uphill."
+    },
+    {
+      "id": "cork",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, I've seen a cork stand steadier on a bottle."
+    },
+    {
+      "id": "double",
+      "trigger": "turn",
+      "actors": ["tilt"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Seeing double, boss? Aim between the two of me."
+    },
+    {
+      "id": "decoy",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My cardboard double called in scared."
+    },
+    {
+      "id": "shadow-cover",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "I'm hiding behind my shadow. Could we dim the lights?"
+    },
+    {
+      "id": "tactical",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I prefer the term tactical furniture."
+    },
+    {
+      "id": "exit-plan",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Plan A is run. Plan B is run with my arms up."
+    },
+    {
+      "id": "boots-escape",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "I tied my boots together. Whose side are these laces on?"
+    },
+    {
+      "id": "invisible",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Invisible ink on my badge. It's a start."
+    },
+    {
+      "id": "disguise",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I'm a coat rack. A coat rack would say that too."
+    },
+    {
+      "id": "scarf",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "If my scarf can't see the ball, neither can I."
+    },
+    {
+      "id": "volunteer",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I volunteered somebody who looks a lot like me."
+    },
+    {
+      "id": "umbrella",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "This umbrella says it covers accidents. Fingers crossed."
+    },
+    {
+      "id": "reindeer",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Look, Santa! A reindeer with your wallet!"
+    },
+    {
+      "id": "chimney",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "There's a chimney behind you, Santa. Muscle memory. Go!"
+    },
+    {
+      "id": "stage-left",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Your left, boss. No, my left. Actually, keep turning."
+    },
+    {
+      "id": "photo",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, hit my employee photo. I'm taller in it."
+    },
+    {
+      "id": "vacancy",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Nobody here but us decorative traffic cones, Santa."
+    },
+    {
+      "id": "shoe",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Is that your shoe untied, Santa? I can wait."
+    },
+    {
+      "id": "narrow",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Hang on, boss. Here's my narrow side."
+    },
+    {
+      "id": "present",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "I'm already wrapped, Santa. Straight in the sack, please."
+    },
+    {
+      "id": "surrender",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I surrender, Santa. Where's the little exit for prisoners?"
+    },
+    {
+      "id": "far-away",
+      "trigger": "turn",
+      "actors": ["fig"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Santa, would I look more pin-shaped from another building?"
+    },
+    {
+      "id": "cover",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "I'm billing that as overtime."
+    },
+    {
+      "id": "label",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I labeled the glue \"lane wax.\" Let's see who reads."
+    },
+    {
+      "id": "ribbon",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Gift-wrapped the ball. Awful lot of corners for a sphere."
+    },
+    {
+      "id": "bells",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Swapped the sleigh bells for doorbells. Long night ahead."
+    },
+    {
+      "id": "whoopee",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Who put a cushion under the setter? Asking for the cushion."
+    },
+    {
+      "id": "dye",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Relax. The green ink washes off around Easter."
+    },
+    {
+      "id": "magnet",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Sold a magnet for wooden pins. Lovely repeat customer."
+    },
+    {
+      "id": "fortune",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "I write the fortunes in the cookies. Yours says \"duck.\""
+    },
+    {
+      "id": "receipts",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Saved my prank receipts. That's professional misconduct."
+    },
+    {
+      "id": "surprise",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "I love Secret Santa. Especially the identity theft bit."
+    },
+    {
+      "id": "directions",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, follow the arrows. Now you're doing jazz hands."
+    },
+    {
+      "id": "password",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Voice-activated ball, Santa. Say \"pretty please.\""
+    },
+    {
+      "id": "confetti",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Don't shake that ball, Santa. I just got the confetti in."
+    },
+    {
+      "id": "laces",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, your laces are tied. To each other. Carry on."
+    },
+    {
+      "id": "camera",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Wave at the camera, Santa. It's inside the gutter."
+    },
+    {
+      "id": "mirror",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "I polished the ball. That worried fellow is you, boss."
+    },
+    {
+      "id": "gift-tag",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Read the gift tag, Santa. \"Some disassembly required.\""
+    },
+    {
+      "id": "practice-lane",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Psst, Santa. The secret practice lane is one step left."
+    },
+    {
+      "id": "coupon",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Free strike coupon, Santa! Valid February thirtieth."
+    },
+    {
+      "id": "surprise-party",
+      "trigger": "turn",
+      "actors": ["tinsel"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Santa, close your eyes. It's how you usually bowl anyway."
+    },
+    {
+      "id": "boots",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "These are my good boots!"
+    },
+    {
+      "id": "warranty-card",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Lifetime warranty. Boot company closed yesterday."
+    },
+    {
+      "id": "ladder",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Walked around the ladder. Stepped in the paint."
+    },
+    {
+      "id": "spare-lace",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Brought a spare lace. It's tied to my other house key."
+    },
+    {
+      "id": "raincloud",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Indoor lane. My rain cloud got a visitor pass."
+    },
+    {
+      "id": "four-leaf",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Found a four-leaf clover. Fourth leaf was a parking ticket."
+    },
+    {
+      "id": "coin",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Flipped a coin for luck. Still in the ceiling."
+    },
+    {
+      "id": "horseshoe",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "My lucky horseshoe came with a horse. Owes me rent."
+    },
+    {
+      "id": "stitch",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "A stitch in time saves nine. I'm about eight behind."
+    },
+    {
+      "id": "wrong-day",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Read my horoscope. It just said \"sorry.\""
+    },
+    {
+      "id": "ball-return",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, aim for somebody lucky. It'll find me anyway."
+    },
+    {
+      "id": "lost-property",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Lose a ball, Santa? Leave my address at the desk."
+    },
+    {
+      "id": "wet-paint",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Mind the wet paint, Santa. That's my outline."
+    },
+    {
+      "id": "bullseye",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Aim at the bullseye, Santa. Apparently it's my birthmark."
+    },
+    {
+      "id": "day-off",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "You bowl on my day off too, Santa. We've got to stop meeting."
+    },
+    {
+      "id": "lucky-charm",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Need a lucky charm, Santa? Stand as far from me as possible."
+    },
+    {
+      "id": "blindfold",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Blindfold yourself, Santa. My odds can only improve."
+    },
+    {
+      "id": "parcel",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "sway",
+      "line": "Your parcel missed my door, boss. Try delivering the ball."
+    },
+    {
+      "id": "deductible",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "duck",
+      "line": "Wait till January, Santa. New deductible."
+    },
+    {
+      "id": "bulls-eye-test",
+      "trigger": "turn",
+      "actors": ["patch"],
+      "weight": 1,
+      "cooldown": 19,
+      "reaction": "wave",
+      "line": "Santa, try to miss my boot. I want to test a theory."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101e20" />
+    <title>Elves on Strike! · North Pole Arcade</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="arcade">
+    <main class="game" aria-labelledby="game-title">
+      <header class="marquee">
+        <h1 id="game-title">
+          <img src="/src/assets/bowling-crest.png" width="64" height="54" alt="" /><span
+            >Elves on <em>Strike!</em></span
+          >
+        </h1>
+        <div class="hud">
+          <span class="best-score">Personal best <strong id="best">—</strong></span>
+          <b id="frame">FRAME 01/10</b><span id="roll">BALL 1</span>
+        </div>
+        <div class="game-menu">
+          <button id="pause" aria-label="Pause game" title="Pause game">Ⅱ</button>
+          <button id="settings" aria-label="Settings" title="Settings">⚙</button>
+        </div>
+      </header>
+      <div class="stage" id="stage">
+        <section id="scorecard" aria-label="Scorecard" hidden>
+          <ol class="frames" id="frames" aria-label="Frames and cumulative scores"></ol>
+          <figure class="finale" hidden>
+            <canvas id="dancers" width="320" height="42" aria-hidden="true"></canvas>
+            <figcaption>“Elf, elf, baby!”</figcaption>
+          </figure>
+        </section>
+        <div class="viewport">
+          <canvas
+            id="lane"
+            tabindex="0"
+            width="640"
+            height="864"
+            aria-label="Ice bowling lane. Click or tap to start or bowl."
+          ></canvas>
+          <span class="camera-label" aria-hidden="true">Lane</span>
+          <div id="arrows" class="arrows" role="img" aria-label="Release position"></div>
+          <canvas id="delivery" width="640" height="864" aria-hidden="true"></canvas>
+        </div>
+        <div class="pin-cam">
+          <span class="camera-label" aria-hidden="true">Elf cam</span>
+          <canvas
+            id="closeup"
+            width="960"
+            height="1296"
+            aria-label="Close-up of the same ten elves, showing reactions and knockdowns"
+          ></canvas>
+        </div>
+        <div class="comment" id="comment" aria-hidden="true">
+          <canvas width="64" height="64" id="face" aria-hidden="true"></canvas>
+          <div>
+            <b id="speaker"></b>
+            <p id="line"></p>
+          </div>
+        </div>
+        <div class="veil" id="veil" hidden>
+          <div class="overlay-box">
+            <h2 id="overlay-title">Paused</h2>
+            <p id="overlay-info"></p>
+            <button class="primary" id="resume">Resume</button>
+          </div>
+        </div>
+      </div>
+      <section class="deck" aria-label="Throw controls">
+        <div class="aim-block" id="aim-controls">
+          <div class="control-label">
+            <label for="aim">AIM</label
+            ><button id="center" aria-label="Recenter aim">Recenter</button
+            ><output for="aim" id="aim-out">CENTER</output>
+          </div>
+          <div class="aim-row">
+            <button id="left" aria-label="Aim left">◂</button
+            ><input
+              id="aim"
+              type="range"
+              min="-100"
+              max="100"
+              value="0"
+              aria-label="Aim direction"
+            /><button id="right" aria-label="Aim right">▸</button>
+          </div>
+        </div>
+        <p id="throw-hint">Click the lane or press Space to start.</p>
+        <button class="primary" id="action" aria-describedby="throw-hint">
+          <span class="bowl-ball" aria-hidden="true"></span> <span id="verb">Start game</span>
+          <kbd>Space</kbd>
+        </button>
+      </section>
+    </main>
+    <dialog id="prefs" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Settings</h2>
+        <label><input id="mute" type="checkbox" /> Mute all audio</label
+        ><label>Character voices <input id="voice" type="range" min="0" max="100" /></label
+        ><label>Sound effects <input id="sfx" type="range" min="0" max="100" /></label>
+        <p>
+          Click the lane or press Space to bowl. Use the aim slider, its buttons, or the left and
+          right arrow keys to adjust your aim. Aim inward to counter the hook on an outer arrow.
+        </p>
+        <p><a href="./guide.html">Field guide ↗</a></p>
+        <button class="primary">Back to lane</button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/game.ts"></script>
+  </body>
+</html>

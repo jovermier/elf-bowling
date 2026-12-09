@@ -1,0 +1,12 @@
+{
+  "ignorePatterns": [
+    "GDD.md",
+    "PROMPT.md",
+    "package-lock.json",
+    "dist/**",
+    "node_modules/**",
+    "public/fonts/**"
+  ],
+  "semi": false,
+  "singleQuote": true
+}
