@@ -4,6 +4,8 @@ import {
   reindeerDepth,
   rampX,
   antlerContactDelay,
+  antlerFlightSeconds,
+  antlerLanding,
   antlerRecoverySeconds,
   type CrossingAnimal,
 } from './encounters'
@@ -79,7 +81,7 @@ export function drawVisitor(
 }
 
 // The front hooves stay on the left snowbank. The far-left gutter sends the
-// ball up to the antlers, then back down into the snow alongside the deer.
+// ball up to the antlers, which send it back onto the ice.
 export function drawReindeer(
   c: CanvasRenderingContext2D,
   project: (x: number, z: number) => { x: number; y: number },
@@ -138,7 +140,7 @@ export function drawReindeer(
   if (walking && walking.direction < 0) c.scale(-1, 1)
   c.drawImage(stag, (frame % 5) * 120, Math.floor(frame / 5) * 112, 120, 112, -35, -68, 78, 73)
   c.restore()
-  if (!caught) return null
+  if (!caught || interceptAge >= antlerFlightSeconds) return null
 
   const antlers = { x: x + 14, y: y - 58 }
   if (impact < 0) {
@@ -146,16 +148,13 @@ export function drawReindeer(
     const t = Math.min(1, interceptAge / antlerContactDelay)
     return {
       x: from.x + (antlers.x - from.x) * t,
-      y: from.y + (antlers.y - from.y) * t - 8 * t * (1 - t),
+      y: from.y - 4 + (antlers.y - from.y + 4) * t - 8 * t * (1 - t),
     }
   }
-  const t = Math.min(1, impact / 0.58)
-  const bounce = Math.min(1, Math.max(0, (impact - 0.58) / 0.22))
+  const t = impact / (antlerFlightSeconds - antlerContactDelay)
+  const landing = project(antlerLanding.x, antlerLanding.z)
   return {
-    x: antlers.x - 15 * t - 5 * bounce,
-    y:
-      antlers.y +
-      (y - 3 - antlers.y) * t * t -
-      (reduced ? 0 : 40 * t * (1 - t) + 17 * bounce * (1 - bounce)),
+    x: antlers.x + (landing.x - antlers.x) * t,
+    y: antlers.y + (landing.y - 4 - antlers.y) * t * t - (reduced ? 0 : 40 * t * (1 - t)),
   }
 }

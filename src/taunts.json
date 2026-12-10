@@ -396,5 +396,68 @@
     "line": "I've fallen and I don't give a crap!",
     "weight": 1,
     "cooldown": 3
+  },
+  {
+    "id": "movie-family",
+    "trigger": "nineDown",
+    "actors": ["tinsel"],
+    "reaction": "look-around",
+    "line": "I made my family disappear.",
+    "weight": 1,
+    "cooldown": 8
+  },
+  {
+    "id": "movie-gutter-full",
+    "trigger": "gutter",
+    "actors": ["gus"],
+    "reaction": "peer",
+    "line": "Gutter's full.",
+    "weight": 2,
+    "cooldown": 8
+  },
+  {
+    "id": "movie-be-a-pin",
+    "trigger": "placement",
+    "actors": ["wicks"],
+    "reaction": "sway",
+    "line": "Come to the Pole. Make a few toys. Be a pin.",
+    "weight": 2,
+    "cooldown": 8
+  },
+  {
+    "id": "movie-fudge",
+    "trigger": "lone",
+    "actors": ["patch"],
+    "reaction": "duck",
+    "line": "Oh, fuuudge.",
+    "weight": 2,
+    "cooldown": 8
+  },
+  {
+    "id": "movie-throne",
+    "trigger": "heckle",
+    "actors": ["pip"],
+    "reaction": "ballot",
+    "line": "You sit on a throne of lies.",
+    "weight": 2,
+    "cooldown": 8
+  },
+  {
+    "id": "movie-teeth",
+    "trigger": "heavy",
+    "actors": ["brick"],
+    "reaction": "teeth",
+    "line": "Every time a bell rings, an elf checks his teeth.",
+    "weight": 2,
+    "cooldown": 8
+  },
+  {
+    "id": "movie-three-gutters",
+    "trigger": "thirdGutter",
+    "actors": ["gus"],
+    "reaction": "count",
+    "line": "Past, present, and gutter.",
+    "weight": 2,
+    "cooldown": 8
   }
 ]

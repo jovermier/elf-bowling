@@ -13,8 +13,10 @@ import {
   crossingPose,
   hitsCrossingAnimal,
   hitsGutterLip,
+  rabbitSweepRate,
+  returnAntlerBall,
 } from '../src/encounters.ts'
-import { release, releasePosition, releaseSpot, step } from '../src/lane.ts'
+import { rack, release, releasePosition, releaseSpot, step } from '../src/lane.ts'
 
 function rollForContact(ball, contact) {
   while (ball.z < 15) {
@@ -78,6 +80,34 @@ test('only the far-left release reaching the left gutter takes the ice lip', () 
     [3.42, 0, false],
   ]) {
     assert.equal(rollForContact(release(aim, origin), hitsGutterLip), expected)
+  }
+})
+
+test('the slower lucky sweep still lines up the next center lamp with the frog', () => {
+  for (const reduced of [false, true]) {
+    const speed = (reduced ? 0.6 : 1) * rabbitSweepRate
+    const windup = reduced ? 0 : 0.2
+    for (const tellEnd of [6, 10.5, 15]) {
+      let releaseAge = tellEnd / rabbitSweepRate
+      while (releaseSpot(releasePosition(releaseAge * speed)) !== 8) releaseAge += 0.005
+      const ball = release(0, releasePosition(releaseAge * speed), 10, () => 0)
+      assert.ok(
+        rollForContact(ball, (b) =>
+          hitsCrossingAnimal('frog', releaseAge * rabbitSweepRate + windup + b.z / b.vz, b),
+        ),
+      )
+    }
+  }
+})
+
+test('the antler return clears a full rack or the remaining pins on a spare attempt', () => {
+  for (const pins of [rack(), rack().slice(-3)]) {
+    const ball = release(0, -3.42, pins.length)
+    assert.ok(rollForContact(ball, hitsGutterLip))
+    returnAntlerBall(ball)
+    assert.equal(ball.gutter, false)
+    while (!step(ball, pins)) {}
+    assert.ok(pins.every((pin) => pin.down))
   }
 })
 

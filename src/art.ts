@@ -1,11 +1,20 @@
 import { drawVisitor, drawReindeer } from './visitors'
+import { antlerFlightSeconds } from './encounters'
 import type { Visitor, AnimalPose } from './encounters'
 import pinsetterUrl from './assets/pinsetter.png'
 import santaAtlasUrl from './assets/santa-bowling.png'
 import bulbAtlasUrl from './assets/holiday-bulbs.png'
 import { sweptPinPose, type machinePose } from './pinsetter'
 import cast from './content.json'
-import { rack, ballExitZ, gutterCenter, gutterEdge, type Pin, type Shot } from './lane'
+import {
+  rack,
+  ballExitZ,
+  confettiRadius,
+  gutterCenter,
+  gutterEdge,
+  type Pin,
+  type Shot,
+} from './lane'
 import { drawElf, type ElfPose } from './elf-sprites'
 
 type Ctx = CanvasRenderingContext2D
@@ -688,24 +697,32 @@ function laneBackground() {
   return c.canvas
 }
 const background = laneBackground()
-function drawBall(c: Ctx, x: number, y: number, r: number, ball: Pick<Shot, 'spin' | 'z'>) {
+function drawBall(
+  c: Ctx,
+  x: number,
+  y: number,
+  r: number,
+  spin: number,
+  z: number,
+  magic: boolean,
+) {
+  const [shadow, red, light] = magic
+    ? ['#981541', '#ed173b', '#ffb388']
+    : ['#8f3444', '#c84a50', '#ef7f68']
   for (let dy = -r; dy <= r; dy++) {
     const half = Math.floor(Math.sqrt(r * r - dy * dy))
-    rect(
-      c,
-      dy > r * 0.4 ? '#8f3444' : dy < -r * 0.72 ? '#ef7f68' : '#c84a50',
-      x - half,
-      y + dy,
-      half * 2 + 1,
-      1,
-    )
+    rect(c, dy > r * 0.4 ? shadow : dy < -r * 0.72 ? light : red, x - half, y + dy, half * 2 + 1, 1)
   }
-  rect(c, '#ff9d83', x - r * 0.6, y - r * 0.52, r * 0.5, Math.max(1, r * 0.2))
+  rect(c, magic ? '#fff0a7' : '#ff9d83', x - r * 0.6, y - r * 0.52, r * 0.5, Math.max(1, r * 0.2))
+  if (magic) {
+    rect(c, '#fff5c0', x + r - 2, y - r, 1, 5)
+    rect(c, '#fff5c0', x + r - 4, y - r + 2, 5, 1)
+  }
   // The holes roll around a tilted axis. The reflection stays under the lane lights.
   c.save()
   c.translate(x, y)
-  c.rotate(-ball.spin * 1.15)
-  const roll = ball.z * (1.3 + 0.65 * Math.abs(ball.spin))
+  c.rotate(-spin * 1.15)
+  const roll = z * (1.3 + 0.65 * Math.abs(spin))
   for (const [across, phase] of [
     [-0.2, 0],
     [0.25, 0.12],
@@ -729,9 +746,16 @@ function drawBall(c: Ctx, x: number, y: number, r: number, ball: Pick<Shot, 'spi
   }
   c.restore()
 }
-function drawRollingBall(c: Ctx, p: ReturnType<typeof project>, r: number, ball: Shot) {
+function drawRollingBall(
+  c: Ctx,
+  p: ReturnType<typeof project>,
+  r: number,
+  ball: Shot,
+  magic: boolean,
+) {
+  const spin = ball.spin + ball.slimySpin * 0.3
   if (!ball.gutter) {
-    drawBall(c, p.x, p.y - r, r, ball)
+    drawBall(c, p.x, p.y - r, r, spin, ball.z, magic)
     return
   }
   const drop = Math.min(1, (Math.abs(ball.x) - gutterEdge) / (gutterCenter - gutterEdge))
@@ -739,10 +763,11 @@ function drawRollingBall(c: Ctx, p: ReturnType<typeof project>, r: number, ball:
   c.beginPath()
   c.rect(p.x - r - 2, p.y - 2 * r - 2, 2 * r + 4, 2 * r + 3)
   c.clip()
-  drawBall(c, p.x, p.y - r + drop * r, r, ball)
+  drawBall(c, p.x, p.y - r + drop * r, r, spin, ball.z, magic)
   c.restore()
 }
 export type SantaCelebration = { kind: 'spare' | 'strike'; start: number }
+export type LaneEffect = { x: number; z: number; start: number }
 type View = {
   celebration: SantaCelebration | null
   time: number
@@ -762,9 +787,13 @@ type View = {
   bird: AnimalPose | null
   animalPose: AnimalPose | null
   rabbitTrail: number
+  rabbitFoot: LaneEffect | null
+  confetti: LaneEffect | null
+  magicBall: boolean
   encounterFlightAge: number
   critterHitAt: number
   headlessActor: number
+  legLamp: boolean
   snagging: boolean
   releaseAge: number
   machine: ReturnType<typeof machinePose> | null
@@ -891,6 +920,57 @@ function rackPosition(
   return { z, point, scale, feetY }
 }
 
+function drawLegLamp(c: Ctx, scale: number, swing: number) {
+  c.save()
+  c.scale(scale, scale)
+  // A single stocking and curled elf shoe hang below the crooked gold shade.
+  c.rotate(-0.12)
+  rect(c, '#543b43', -2.6, -13, 4.6, 12.5)
+  rect(c, '#f8dfad', -2, -13, 3.4, 11)
+  for (const y of [-11, -8, -5]) rect(c, '#b13e46', -2, y, 3.4, 1.4)
+  poly(c, '#294638', [
+    [-2.4, -2.6],
+    [1.6, -2.6],
+    [2.6, -1],
+    [5.5, -2.7],
+    [4.8, 0.3],
+    [-2.4, 0.3],
+  ])
+  poly(c, '#70472c', [
+    [-5, -20],
+    [4, -20],
+    [9, -10],
+    [-8, -10],
+  ])
+  poly(c, '#edb753', [
+    [-4.5, -19.4],
+    [3.7, -19.4],
+    [7.7, -11],
+    [-6.8, -11],
+  ])
+  poly(c, '#ffdf88', [
+    [-2, -19.4],
+    [0, -19.4],
+    [0.8, -11],
+    [-4.2, -11],
+  ])
+  for (let x = -7; x < 8; x += 2) rect(c, '#b9843d', x, -10.7, 0.8, 2)
+  c.restore()
+
+  c.save()
+  c.scale(scale, scale)
+  c.translate(2, -19)
+  c.rotate(swing)
+  rect(c, '#704531', 0, 0, 0.5, 4.6)
+  rect(c, '#653c30', -2, 4, 13.5, 4.7)
+  rect(c, '#f8e4b8', -1.7, 4.3, 12.9, 4.1)
+  c.fillStyle = '#6b2a24'
+  c.font = 'bold 2.8px monospace'
+  c.textAlign = 'left'
+  c.fillText('FRAGILE', -1, 7.4)
+  c.restore()
+}
+
 const startingSlots = rack()
 function drawRack(
   c: Ctx,
@@ -994,6 +1074,11 @@ function drawRack(
       )
     }
     c.translate(Math.round(p.x), Math.round(feetY + bob + sink * 14 * s))
+    if (view.legLamp && !pin.down && machine && machine.jaw < 0.1) {
+      drawLegLamp(c, s, reduced ? -0.18 : -0.18 + Math.sin(time * 9) * 0.16)
+      c.restore()
+      continue
+    }
     if (fall) c.rotate(fall)
     else if (pin.id === actor && reaction === 'duck') c.scale(1, 0.74)
     else if (pin.id === actor && reaction === 'wave' && !reduced)
@@ -1002,6 +1087,14 @@ function drawRack(
     else if (ch.idle === 'sway' && !reduced) c.rotate(bob * 0.04)
     const group = reaction === 'moon' || reaction === 'sign'
     const active = !headless && !pin.down && (pin.id === actor || group) ? reaction : ''
+    if (active === 'peer') {
+      c.rotate((slot.x < 0 ? -1 : 1) * 0.28)
+      c.scale(1, 0.86)
+    }
+    if (active === 'look-around' && !reduced && view.reactionAge < 0.55) {
+      c.scale(view.reactionAge < 0.27 ? -1 : 1, 1)
+      c.rotate(-0.12)
+    }
     if (active === 'moon' && !reduced) {
       const t = Math.min(1, view.reactionAge / 0.24)
       c.scale(0.18 + 0.82 * Math.abs(Math.cos(t * Math.PI)), 1 - 0.1 * t)
@@ -1013,7 +1106,8 @@ function drawRack(
     }
     let pose: ElfPose = 'rest'
     if (pin.down || fall || (view.releaseAge >= 0 && view.releaseAge < 0.85)) pose = 'startled'
-    else if (active === 'stamp') pose = view.reactionAge < 0.32 ? 'wave' : 'rest'
+    else if (active === 'stamp' || active === 'ballot')
+      pose = view.reactionAge < 0.32 ? 'wave' : 'rest'
     else if (active === 'wave') pose = 'wave'
     else if (active === 'duck' || (!active && ch.idle === 'peek' && (reduced || time % 3 < 2)))
       pose = 'peek'
@@ -1034,6 +1128,58 @@ function drawRack(
       c.textAlign = 'center'
       c.fillText(pin.id === 0 ? 'SANTA' : 'NO', 17, -93)
       c.fillText(pin.id === 0 ? 'SUX!' : 'HO!', 17, -82)
+      c.restore()
+    }
+    if (active === 'count') {
+      c.save()
+      c.scale(s, s)
+      const fingers = reduced ? 3 : Math.min(3, 1 + Math.floor(view.reactionAge / 0.45))
+      rect(c, '#795448', 4, -13, 5.5, 4)
+      rect(c, '#ffc69b', 4.4, -12.6, 4.7, 3)
+      for (let i = 0; i < fingers; i++) rect(c, '#ffc69b', 4.4 + i * 1.75, -15.2, 1.2, 3.3)
+      c.restore()
+    }
+    if (active === 'teeth') {
+      c.save()
+      c.scale(s, s)
+      const age = view.reactionAge
+      const grin = reduced || age >= 1.2
+      const halfWidth = grin ? 3.5 : 2.5
+      rect(c, '#4c3035', -halfWidth, -10.8, 2 * halfWidth, grin ? 2 : 2.5)
+      rect(c, '#fff3cd', -halfWidth + 0.4, -10.7, 2 * halfWidth - 0.8, 1)
+      if (!reduced && age < 0.35) {
+        rect(c, '#693940', -1.5, -9.9, 1.8, 2.8)
+        rect(c, '#edb894', -1.3, -10.3, 1.2, 2.1)
+      } else if (!grin) {
+        const tooth = Math.min(3, Math.floor((age - 0.35) / 0.2))
+        rect(c, '#e88489', -2.1 + tooth, -9.9, 1.6, 1.3)
+      } else {
+        for (const x of [-1.6, 0, 1.6]) rect(c, '#bd9d90', x, -10.7, 0.25, 0.9)
+        rect(c, '#4c3035', -4, -11.1, 0.8, 0.8)
+        rect(c, '#4c3035', 3.2, -11.1, 0.8, 0.8)
+      }
+      c.restore()
+    }
+    if (active === 'ballot') {
+      c.save()
+      c.scale(s, s)
+      const left = slot.x > 0 ? -22 : -2
+      rect(c, '#613f36', left, -13, 24, 11)
+      rect(c, '#fff0cc', left + 0.6, -12.4, 22.8, 9.8)
+      c.fillStyle = '#402c33'
+      c.font = 'bold 2.5px monospace'
+      c.fillText('VOLUNTARY', left + 6, -9)
+      c.fillText('PARTICIPATION', left + 3, -5.2)
+      c.strokeStyle = '#633932'
+      c.lineWidth = 0.45
+      c.strokeRect(left + 1.7, -11.6, 3, 3)
+      if (view.reactionAge >= 0.32) {
+        c.beginPath()
+        c.moveTo(left + 2, -10.3)
+        c.lineTo(left + 3.2, -9.2)
+        c.lineTo(left + 5.2, -12)
+        c.stroke()
+      }
       c.restore()
     }
     if (!pin.down && active === 'stamp') drawClipboard(c, s, view.reactionAge, reduced)
@@ -1114,12 +1260,17 @@ export function drawCloseup(c: Ctx, pins: Pin[], ball: Shot | null, view: View) 
     ball &&
     ball.z >= 12 &&
     ball.z <= 22 &&
-    !(view.visitor === 'reindeer' && Number.isFinite(view.critterHitAt))
+    !(
+      view.visitor === 'reindeer' &&
+      view.encounterFlightAge - view.critterHitAt < antlerFlightSeconds &&
+      Number.isFinite(view.critterHitAt)
+    )
   ) {
     const p = deckCamera(ball.x, ball.z)
     const r = Math.round(12 * p.scale)
-    drawRollingBall(c, p, r, ball)
+    drawRollingBall(c, p, r, ball, view.magicBall)
   }
+  if (view.confetti) drawConfetti(c, deckCamera, view.confetti, view.time, view.reduced)
 }
 // Columns are keyed poses; row 1 tips the cap and row 2 throws both fists up.
 const celebrationFrames = {
@@ -1182,6 +1333,45 @@ export function draw(c: Ctx, pins: Pin[], ball: Shot | null, view: View) {
   drawRack(c, pins, project, 3.55, laneTunnel, ball, view)
 }
 
+function drawRabbitFoot(c: Ctx, foot: LaneEffect, now: number, reduced: boolean) {
+  const age = now - foot.start
+  if (age >= 1.1) return
+  const t = reduced ? 1 : Math.min(1, age / 0.42)
+  const point = project(foot.x + 0.65 * t, foot.z)
+  const y = point.y - (1 - t) * (6 + 38 * t)
+  c.save()
+  c.globalAlpha = Math.min(1, (1.1 - age) / 0.25)
+  rect(c, '#583d3e', point.x - 3, y - 4, 8, 5)
+  rect(c, '#c79874', point.x - 2, y - 5, 6, 5)
+  rect(c, '#f9e4b9', point.x - 1, y - 6, 4, 3)
+  rect(c, '#fff0ab', point.x + 6, y - 9, 1, 4)
+  rect(c, '#fff0ab', point.x + 5, y - 8, 3, 1)
+  c.restore()
+}
+
+const confettiColors = ['#ffd66e', '#f56583', '#a1faac', '#96dcf7', '#fff4dd']
+function drawConfetti(
+  c: Ctx,
+  camera: typeof project,
+  burst: LaneEffect,
+  now: number,
+  reduced: boolean,
+) {
+  const t = (now - burst.start) / 0.46
+  if (t >= 1) return
+  const spread = reduced ? 1 : Math.min(1, t * 3)
+  c.save()
+  c.globalAlpha = Math.min(1, (1 - t) * 2)
+  for (let i = 0; i < 18; i++) {
+    const angle = (i / 18) * 2 * Math.PI
+    const distance = confettiRadius * spread * (0.55 + (i % 4) * 0.15)
+    const point = camera(burst.x + Math.cos(angle) * distance, burst.z + Math.sin(angle) * distance)
+    const lift = reduced ? 5 : 4 + Math.sin(t * Math.PI) * (5 + (i % 4) * 3)
+    rect(c, confettiColors[i % confettiColors.length], point.x, point.y - lift, 2, 1 + (i % 2) * 2)
+  }
+  c.restore()
+}
+
 // This transparent layer sits above the lamps painted on the ice.
 export function drawDelivery(c: Ctx, ball: Shot | null, view: View) {
   c.imageSmoothingEnabled = false
@@ -1203,13 +1393,19 @@ export function drawDelivery(c: Ctx, ball: Shot | null, view: View) {
   } else if (view.visitor && view.animalPose) {
     drawVisitor(c, project, view.visitor, view.animalPose, view.rabbitTrail, view.bird)
   }
+  if (view.rabbitFoot) drawRabbitFoot(c, view.rabbitFoot, view.time, view.reduced)
   if (view.celebration) drawCelebration(c, view, view.celebration)
   else drawSanta(c, view)
   if (deflected) {
-    drawBall(c, Math.round(deflected.x), Math.round(deflected.y), 4, {
-      spin: -1,
-      z: Math.min(view.encounterFlightAge, view.critterHitAt + 1.03) * 12,
-    })
+    drawBall(
+      c,
+      Math.round(deflected.x),
+      Math.round(deflected.y),
+      4,
+      -1,
+      view.encounterFlightAge * 12,
+      view.magicBall,
+    )
   } else if (ball && ball.z < ballExitZ) {
     if (ball.z < 4 && !view.reduced) {
       const origin = project(view.releaseX, 0.15)
@@ -1225,6 +1421,7 @@ export function drawDelivery(c: Ctx, ball: Shot | null, view: View) {
     const p = project(ball.x, ball.z)
     const r = Math.max(4, Math.round(11 * p.scale))
     rect(c, '#7dabb4', p.x - r, p.y - 1, r * 2, 3)
-    drawRollingBall(c, p, r, ball)
+    drawRollingBall(c, p, r, ball, view.magicBall)
   }
+  if (view.confetti) drawConfetti(c, project, view.confetti, view.time, view.reduced)
 }

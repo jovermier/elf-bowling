@@ -2,6 +2,7 @@ import { gutterCenter, releaseSpot, type Shot } from './lane.ts'
 
 export type CrossingAnimal = 'frog' | 'rabbit'
 export type Visitor = CrossingAnimal | 'reindeer'
+export const rabbitSweepRate = 0.88
 // Bowling frames, including all spare attempts and tenth-frame fill balls.
 export function visitorForFrame(frame: number, fled: Visitor | null = null): Visitor | null {
   if (frame >= 2 && frame <= 4) return fled === 'rabbit' ? null : 'rabbit'
@@ -11,9 +12,9 @@ export function visitorForFrame(frame: number, fled: Visitor | null = null): Vis
 }
 
 export const encounterHint: Record<Visitor, string> = {
-  rabbit: 'After the paw taps stop, bowl straight on the next center arrow.',
-  frog: 'After the throat puff settles, bowl straight on the next center arrow.',
-  reindeer: 'When the antlers lift, watch for the far-left arrow.',
+  rabbit: 'Paw taps stop? Bowl straight on the next center arrow.',
+  frog: 'Throat puff settles? Bowl straight on the next center arrow.',
+  reindeer: 'Antlers up? Watch for the far-left arrow.',
 }
 
 export const crossingDepth = 10
@@ -130,7 +131,23 @@ export function hitsCrossingAnimal(kind: CrossingAnimal, age: number, ball: Shot
 export const reindeerDepth = 14
 export const rampX = -gutterCenter
 export const antlerContactDelay = 0.23
+export const antlerFlightSeconds = antlerContactDelay + 0.46
+export const antlerLanding = { x: -0.35, z: 14.7 }
 export const antlerRecoverySeconds = 1.1
+
+export function returnAntlerBall(ball: Shot) {
+  const slope = 0.2
+  ball.x = antlerLanding.x
+  ball.z = antlerLanding.z
+  ball.origin = ball.x - slope * ball.z
+  ball.vx = slope * ball.vz
+  ball.spin = 0
+  ball.slimySpin = 0
+  ball.spinVelocity = 0
+  ball.spinOffset = 0
+  ball.gutter = false
+  ball.referenceLeave = []
+}
 // For the deer the encounter clock starts at the ice lip, before antler contact.
 export function escapeAfterHit(
   kind: Visitor,

@@ -20,7 +20,11 @@ export type Shot = {
   skidEnd: number
   referenceLeave: readonly number[] | null
   gutter: boolean
+  slimySpin: -1 | 0 | 1
+  spinOffset: number
+  spinVelocity: number
 }
+export const headpinDepth = 16
 export function rack(): Pin[] {
   const pins: Pin[] = []
   for (let row = 0; row < 4; row++) {
@@ -28,7 +32,7 @@ export function rack(): Pin[] {
       pins.push({
         id: pins.length,
         x: (col - row / 2) * 1.48,
-        z: 16 + row * 1.13,
+        z: headpinDepth + row * 1.13,
         vx: 0,
         vz: 0,
         down: false,
@@ -45,6 +49,7 @@ export const gutterCenter = 3.9
 export const gutterEdge = 3.55
 export const arrowsPerSide = 7
 export const sweepCycleSeconds = 1.8
+export const confettiRadius = 1.65
 export function releasePosition(seconds: number) {
   const pass = (seconds % sweepCycleSeconds) / (sweepCycleSeconds / 2)
   return sweepWidth * (1 - 2 * Math.abs(1 - pass))
@@ -81,7 +86,7 @@ export function release(aim: number, releaseX: number, standing = 10, random = M
   const edge = Math.min(1, Math.max(0, (Math.abs(offset) - 0.57) / 0.36))
   const skidEnd = 4 + 7 * edge * edge * (3 - 2 * edge)
   const slope = impact
-    ? (impact.deckX - releaseX - hookOffset(spin, skidEnd, 16)) / 16
+    ? (impact.deckX - releaseX - hookOffset(spin, skidEnd, headpinDepth)) / headpinDepth
     : aimSlope(aim)
   return {
     x: releaseX,
@@ -93,27 +98,53 @@ export function release(aim: number, releaseX: number, standing = 10, random = M
     skidEnd,
     referenceLeave: impact?.leave ?? null,
     gutter: false,
+    slimySpin: 0,
+    spinOffset: 0,
+    spinVelocity: 0,
   }
+}
+
+export function addSlimySpin(ball: Shot, direction: -1 | 1) {
+  ball.slimySpin = direction
+  ball.referenceLeave = null
 }
 // Distances are in lane units. Secondary hits shed speed as they travel through the rack.
 const ballContactRadius = 0.86
 const pinContactRadius = 0.65
 const pinSpeedTransfer = 0.56
 
-function knock(pin: Pin, dx: number, dz: number, speed: number) {
+function knock(pin: Pin, dx: number, dz: number, speed: number, minForwardSpeed = 1.3) {
   const distance = Math.hypot(dx, dz) || 1
   pin.down = true
   pin.vx = (dx / distance) * speed
-  pin.vz = Math.max(1.3, (dz / distance) * speed)
+  pin.vz = Math.max(minForwardSpeed, (dz / distance) * speed)
 }
+
+export function knockWithConfetti(pins: Pin[], x: number, z: number) {
+  for (const pin of pins) {
+    const dx = pin.x - x
+    const dz = pin.z - z
+    if (!pin.down && Math.hypot(dx, dz) <= confettiRadius) knock(pin, dx, dz, 1.3, -Infinity)
+  }
+}
+
 export function step(ball: Shot, pins: Pin[]) {
   ball.z += ball.vz * stepSize
   if (ball.gutter) {
     const drop = Math.abs(ball.x) + 0.25 * ball.vz * stepSize
     ball.x = Math.sign(ball.x) * Math.min(gutterCenter, drop)
   } else {
+    const spinAcceleration = ball.slimySpin * 3.4
+    ball.spinVelocity = Math.max(
+      -1.5,
+      Math.min(1.5, ball.spinVelocity + spinAcceleration * stepSize),
+    )
+    ball.spinOffset += ball.spinVelocity * stepSize
     ball.x =
-      ball.origin + (ball.vx / ball.vz) * ball.z + hookOffset(ball.spin, ball.skidEnd, ball.z)
+      ball.origin +
+      (ball.vx / ball.vz) * ball.z +
+      hookOffset(ball.spin, ball.skidEnd, ball.z) +
+      ball.spinOffset
     if (Math.abs(ball.x) >= gutterEdge) {
       ball.gutter = true
       ball.x = Math.sign(ball.x) * gutterEdge

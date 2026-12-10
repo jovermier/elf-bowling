@@ -8,6 +8,15 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="arcade">
+    <header class="site-brand">
+      <a
+        href="https://jovermier.com/"
+        target="_blank"
+        rel="noopener"
+        aria-label="jovermier.com (opens in a new tab)"
+        >jovermier.com <span aria-hidden="true">↗</span></a
+      >
+    </header>
     <main class="game" aria-labelledby="game-title">
       <header class="marquee">
         <h1 id="game-title">
@@ -41,6 +50,7 @@
             aria-label="Ice bowling lane. Click or tap to start or bowl."
           ></canvas>
           <span class="camera-label" aria-hidden="true">Lane</span>
+          <div id="wildlife-skills" role="status" aria-label="Wildlife bonuses"></div>
           <div id="arrows" class="arrows" role="img" aria-label="Release position"></div>
           <canvas id="delivery" width="640" height="864" aria-hidden="true"></canvas>
         </div>
@@ -71,7 +81,7 @@
       <section class="deck" aria-label="Throw controls">
         <div class="aim-block" id="aim-controls">
           <div class="control-label">
-            <label for="aim">AIM</label
+            <label id="aim-label" for="aim">AIM</label
             ><button id="center" aria-label="Recenter aim">Recenter</button
             ><output for="aim" id="aim-out">CENTER</output>
           </div>

@@ -14,6 +14,8 @@ import {
   releaseArrow,
   releaseSpot,
   predictedPinfall,
+  addSlimySpin,
+  knockWithConfetti,
 } from '../src/lane.ts'
 
 import { shotOutcome } from '../src/scoring.ts'
@@ -268,4 +270,47 @@ test('the scream cast follows actual pinfall without advancing the live shot or 
       )
     }
   }
+})
+
+test('slimy spin steers a rolling ball smoothly in either direction', () => {
+  for (const direction of [-1, 1]) {
+    const baseline = release(0, 0, 10, () => 0)
+    const ball = { ...baseline }
+    while (ball.z < 6) {
+      step(ball, [])
+      step(baseline, [])
+    }
+    const origin = ball.x
+    addSlimySpin(ball, direction)
+    assert.equal(ball.x, origin)
+    assert.equal(ball.referenceLeave, null)
+    step(ball, [])
+    step(baseline, [])
+    assert.ok(Math.abs(ball.x - baseline.x) < 0.01)
+    while (ball.z < 16) {
+      step(ball, [])
+      step(baseline, [])
+    }
+    const correction = (ball.x - baseline.x) * direction
+    assert.ok(correction > 0.65 && correction < 1.15)
+  }
+})
+
+test('confetti only knocks down standing pins close to the release point', () => {
+  const pins = rack()
+  pins[2].down = true
+  knockWithConfetti(pins, 0, 10)
+  assert.deepEqual(
+    pins.filter((pin) => pin.down).map((pin) => pin.id),
+    [2],
+  )
+  knockWithConfetti(pins, -0.6, 16.9)
+  assert.deepEqual(
+    pins.filter((pin) => pin.down).map((pin) => pin.id),
+    [0, 1, 2, 3, 4],
+  )
+  assert.ok(pins[0].vx > 0)
+  assert.ok(pins[0].vz < 0)
+  assert.ok(pins[1].vx < 0)
+  assert.equal(pins[2].vx, 0)
 })
